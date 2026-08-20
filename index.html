@@ -1,0 +1,713 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWPD • Jaipur Wedding Planners n Decorators</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500&amp;display=swap');
+        
+        :root {
+            --gold: #C9A227;
+            --maroon: #6B1E3D;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .luxury-bg {
+            background: linear-gradient(135deg, #F8F1E3 0%, #F5EDE0 100%);
+        }
+
+        .section-header {
+            font-size: 2.75rem;
+            line-height: 1.1;
+            font-weight: 700;
+            color: #6B1E3D;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #C9A227;
+            transform: translateY(-1px);
+        }
+
+        .gold-accent {
+            color: #C9A227;
+        }
+
+        .maroon-accent {
+            color: #6B1E3D;
+        }
+
+        .royal-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 15px -3px rgb(107 30 61 / 0.1), 0 4px 6px -4px rgb(107 30 61 / 0.1);
+        }
+
+        .royal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -12px rgb(107 30 61 / 0.15), 0 10px 10px -6px rgb(107 30 61 / 0.15);
+        }
+
+        .wedding-gradient {
+            background: linear-gradient(135deg, #6B1E3D, #4A1429);
+        }
+
+        .gold-border {
+            border: 1px solid #C9A227;
+        }
+
+        .nav-active {
+            color: #C9A227;
+            font-weight: 500;
+        }
+
+        .gallery-img {
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .package-card {
+            transition: all 0.4s ease;
+        }
+
+        .package-card.popular {
+            box-shadow: 0 25px 50px -12px rgb(201 162 39 / 0.25);
+            transform: scale(1.03);
+        }
+
+        .rajputana-pattern {
+            background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill-rule=%22evenodd%22%3E%3Cpath fill=%22%23C9A227%22 fill-opacity=%22005%22 d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-10V8h-2v16h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6v-4H4v4H0v2h4v4h2V8h4V6H6z%22/%3E%3C/g%3E%3C/svg%27');
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="bg-[#F8F1E3] text-[#3F2A1E] font-sans">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-[#EDE4D7] sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-[#6B1E3D] flex items-center justify-center rounded-full">
+                        <span class="text-white text-3xl font-bold heading-font">J</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-3xl tracking-tighter heading-font">JWPD</span>
+                        <span class="text-xs text-[#C9A227] block -mt-1 tracking-[3px]">JAIPUR</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <a href="#packages" class="nav-link">Packages</a>
+                    <a href="#testimonials" class="nav-link">Stories</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <a href="https://wa.me/917568921464" target="_blank" 
+                       class="hidden md:flex items-center px-5 py-2.5 text-sm font-medium bg-[#6B1E3D] text-white rounded-full hover:bg-[#4A1429] transition-colors">
+                        <i class="fab fa-whatsapp mr-2"></i> 
+                        <span>WhatsApp</span>
+                    </a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn"
+                            class="md:hidden w-10 h-10 flex items-center justify-center text-[#6B1E3D]">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME / HERO -->
+    <section id="home" class="max-w-screen-2xl mx-auto">
+        <div class="relative h-[100dvh] min-h-[680px] flex items-center bg-cover bg-center" 
+             style="background-image: linear-gradient(rgba(107, 30, 61, 0.55), rgba(107, 30, 61, 0.65)), url('https://picsum.photos/id/1018/2000/1200')">
+            
+            <div class="px-8 md:px-16 max-w-3xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full mb-6">
+                    <div class="flex -space-x-1">
+                        <div class="w-5 h-5 bg-[#C9A227] rounded-full ring-2 ring-white"></div>
+                        <div class="w-5 h-5 bg-[#6B1E3D] rounded-full ring-2 ring-white"></div>
+                    </div>
+                    <span class="text-xs font-semibold tracking-wider text-[#6B1E3D]">EST. 2014 • JAIPUR</span>
+                </div>
+                
+                <h1 class="text-white text-6xl md:text-7xl leading-[1.05] tracking-tighter font-bold heading-font">
+                    Timeless<br>weddings<br>crafted with<br>royal grace.
+                </h1>
+                
+                <p class="mt-6 max-w-md text-white/90 text-lg">
+                    Crafting unforgettable celebrations in the Pink City with elegance, tradition, and meticulous detail.
+                </p>
+                
+                <div class="mt-8 flex items-center gap-x-4">
+                    <a href="#contact" 
+                       class="inline-flex items-center px-8 py-4 rounded-full bg-[#C9A227] hover:bg-[#B38A1F] transition-all text-[#6B1E3D] font-semibold text-sm tracking-wider">
+                        BOOK YOUR CONSULTATION
+                    </a>
+                    <a href="https://wa.me/917568921464" target="_blank"
+                       class="inline-flex items-center px-6 py-4 rounded-full bg-white/90 hover:bg-white transition-all text-[#6B1E3D] font-medium text-sm">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> 
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Trust badge -->
+            <div class="absolute bottom-8 right-8 bg-white/95 px-5 py-3 rounded-2xl shadow-xl hidden lg:block">
+                <div class="flex items-center gap-x-3">
+                    <div>
+                        <div class="flex items-center">
+                            <span class="font-bold text-[#6B1E3D]">4.9</span>
+                            <span class="ml-1 text-xs text-[#C9A227]">/ 5</span>
+                        </div>
+                        <div class="text-[10px] text-gray-500">243+ reviews</div>
+                    </div>
+                    <div class="h-7 w-px bg-gray-200"></div>
+                    <div class="text-xs">
+                        <div class="font-medium">Featured in</div>
+                        <div class="text-[#C9A227] font-semibold">Wedding India 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <div class="max-w-screen-2xl mx-auto px-8 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white shadow-xl border border-[#EDE4D7] rounded-3xl p-1">
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5">
+                <div>
+                    <div class="text-4xl font-bold text-[#6B1E3D]">243+</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">Weddings Planned</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5 border-l border-[#EDE4D7]">
+                <div>
+                    <div class="flex items-baseline">
+                        <div class="text-4xl font-bold text-[#6B1E3D]">4.9</div>
+                        <div class="ml-1 text-[#C9A227]">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">Average Rating</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5 border-l border-[#EDE4D7]">
+                <div>
+                    <div class="text-4xl font-bold text-[#6B1E3D]">24/7</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">Available Support</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5 border-l border-[#EDE4D7]">
+                <div>
+                    <div class="text-4xl font-bold text-[#6B1E3D]">18</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">Expert Specialists</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT US -->
+    <section id="about" class="max-w-screen-2xl mx-auto px-8 pt-20 pb-16">
+        <div class="grid md:grid-cols-12 gap-x-12 items-center">
+            <div class="md:col-span-7">
+                <div class="max-w-lg">
+                    <span class="text-[#C9A227] text-sm font-semibold tracking-[2px]">OUR STORY</span>
+                    <h2 class="section-header mt-2">A legacy of<br>graceful celebrations.</h2>
+                    
+                    <div class="mt-6 text-[15px] text-[#4F3C2E] leading-relaxed">
+                        Founded in the heart of Jaipur, JWPD was born from a passion to blend the grandeur of Rajasthani royal traditions with modern wedding sensibilities. 
+                        What started as a small team of passionate planners has grown into one of Rajasthan’s most trusted wedding design houses.
+                    </div>
+                    
+                    <div class="mt-6 flex items-center gap-x-4">
+                        <div>
+                            <div class="font-semibold">Priya Rathore</div>
+                            <div class="text-xs text-gray-500">Founder &amp; Creative Director</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5 mt-10 md:mt-0">
+                <div class="bg-white p-7 rounded-3xl border border-[#EDE4D7]">
+                    <div class="uppercase text-xs tracking-[1.5px] text-[#C9A227] font-medium mb-4">Our Vision</div>
+                    <p class="text-[#4F3C2E]">To create weddings that feel like poetry — where every detail tells a story of love, heritage, and timeless elegance.</p>
+                    
+                    <div class="mt-6 pt-6 border-t border-[#EDE4D7]">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="font-bold text-[#6B1E3D]">Heritage</div>
+                                <div class="text-xs mt-1 text-gray-500">Tradition First</div>
+                            </div>
+                            <div>
+                                <div class="font-bold text-[#6B1E3D]">Excellence</div>
+                                <div class="text-xs mt-1 text-gray-500">Detail Oriented</div>
+                            </div>
+                            <div>
+                                <div class="font-bold text-[#6B1E3D]">Joy</div>
+                                <div class="text-xs mt-1 text-gray-500">Client Happiness</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="max-w-screen-2xl mx-auto px-8 pb-16 bg-white pt-10">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <span class="text-[#C9A227] text-sm font-semibold">EXPERTISE</span>
+                    <h2 class="section-header text-4xl">End-to-end wedding services</h2>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Service Cards -->
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-ring text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Wedding Planning</h4>
+                    <p class="text-sm text-[#4F3C2E]">Complete end-to-end planning with dedicated wedding manager.</p>
+                </div>
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-palette text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Wedding Decoration</h4>
+                    <p class="text-sm text-[#4F3C2E]">Royal Rajasthani floral artistry &amp; luxury stage design.</p>
+                </div>
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-camera text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Photography &amp; Videography</h4>
+                    <p class="text-sm text-[#4F3C2E]">Cinematic storytelling by award-winning artists.</p>
+                </div>
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-utensils text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Catering Management</h4>
+                    <p class="text-sm text-[#4F3C2E]">Exquisite multi-cuisine menus &amp; live counters.</p>
+                </div>
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-music text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Entertainment &amp; DJ</h4>
+                    <p class="text-sm text-[#4F3C2E]">Live bands, folk performances &amp; premium DJs.</p>
+                </div>
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-car text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Guest Transportation</h4>
+                    <p class="text-sm text-[#4F3C2E]">Luxury fleet for seamless guest movement.</p>
+                </div>
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-envelope text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Invitation &amp; Stationery</h4>
+                    <p class="text-sm text-[#4F3C2E]">Custom handmade invitations with royal touch.</p>
+                </div>
+                <div class="service-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <i class="fas fa-map-marked text-3xl text-[#C9A227]"></i>
+                    <h4 class="font-semibold mt-4 mb-2">Venue Selection</h4>
+                    <p class="text-sm text-[#4F3C2E]">Access to exclusive heritage palaces &amp; venues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="max-w-screen-2xl mx-auto px-8 pt-16 pb-16">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <span class="text-[#C9A227] text-sm font-semibold">PORTFOLIO</span>
+                <h2 class="section-header text-4xl">Moments we’ve crafted</h2>
+            </div>
+            <div class="hidden md:flex gap-x-2">
+                <button onclick="filterGallery('all')" class="gallery-filter-btn active px-4 py-1 text-sm rounded-full bg-[#6B1E3D] text-white">All</button>
+                <button onclick="filterGallery('royal')" class="gallery-filter-btn px-4 py-1 text-sm rounded-full border border-[#6B1E3D]">Royal</button>
+                <button onclick="filterGallery('destination')" class="gallery-filter-btn px-4 py-1 text-sm rounded-full border border-[#6B1E3D]">Destination</button>
+                <button onclick="filterGallery('indoor')" class="gallery-filter-btn px-4 py-1 text-sm rounded-full border border-[#6B1E3D]">Indoor &amp; Outdoor</button>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="gallery-grid">
+            <div class="gallery-item royal aspect-video overflow-hidden rounded-2xl"><img src="https://picsum.photos/id/1005/600/400" class="w-full h-full object-cover gallery-img" alt="Royal Wedding"></div>
+            <div class="gallery-item destination aspect-video overflow-hidden rounded-2xl"><img src="https://picsum.photos/id/1016/600/400" class="w-full h-full object-cover gallery-img" alt="Destination Wedding"></div>
+            <div class="gallery-item indoor aspect-video overflow-hidden rounded-2xl"><img src="https://picsum.photos/id/160/600/400" class="w-full h-full object-cover gallery-img" alt="Indoor Wedding"></div>
+            <div class="gallery-item royal aspect-video overflow-hidden rounded-2xl"><img src="https://picsum.photos/id/201/600/400" class="w-full h-full object-cover gallery-img" alt="Royal Wedding"></div>
+            <div class="gallery-item destination aspect-video overflow-hidden rounded-2xl"><img src="https://picsum.photos/id/251/600/400" class="w-full h-full object-cover gallery-img" alt="Destination Wedding"></div>
+            <div class="gallery-item indoor aspect-video overflow-hidden rounded-2xl"><img src="https://picsum.photos/id/29/600/400" class="w-full h-full object-cover gallery-img" alt="Outdoor Wedding"></div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="max-w-screen-2xl mx-auto px-8 py-16 bg-white">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <span class="text-[#C9A227]">LOVE STORIES</span>
+                    <h2 class="section-header">What our couples say</h2>
+                </div>
+                <div class="hidden md:flex items-center bg-[#F8F1E3] px-4 py-2 rounded-2xl">
+                    <div class="flex items-center">
+                        <span class="font-bold">4.9</span>
+                        <span class="ml-2 text-xs px-2 py-0.5 bg-[#C9A227] text-white rounded">Google</span>
+                    </div>
+                    <span class="ml-3 text-sm text-gray-600">243 reviews</span>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="royal-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <div class="flex text-[#C9A227] mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-sm">"JWPD turned our dream into reality. The royal mandap and floral work were beyond beautiful. Every guest praised the arrangements."</p>
+                    <div class="mt-5 flex items-center">
+                        <div><span class="font-semibold">Ananya &amp; Rohan</span><span class="block text-xs text-gray-500">March 2024 • Amber Fort</span></div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="royal-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <div class="flex text-[#C9A227] mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-sm">"The team was available at every hour. From mehendi to reception, everything was perfectly coordinated. Truly professional and warm."</p>
+                    <div class="mt-5 flex items-center">
+                        <div><span class="font-semibold">Meher &amp; Kabir</span><span class="block text-xs text-gray-500">November 2024 • City Palace</span></div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="royal-card bg-[#F8F1E3] p-6 rounded-3xl">
+                    <div class="flex text-[#C9A227] mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-sm">"Best decision we made. The destination wedding in Udaipur was seamless. Our families still talk about how magical it was."</p>
+                    <div class="mt-5 flex items-center">
+                        <div><span class="font-semibold">Sara &amp; Arjun</span><span class="block text-xs text-gray-500">January 2025 • Lake Pichola</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-[#C9A227]">INVESTMENT</span>
+                <h2 class="section-header">Wedding packages</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Silver -->
+                <div class="package-card bg-white border border-[#EDE4D7] p-7 rounded-3xl">
+                    <div class="mb-5">
+                        <span class="px-3 py-1 text-xs bg-[#EDE4D7] text-[#6B1E3D] font-medium rounded">SILVER</span>
+                    </div>
+                    <div class="font-bold text-3xl">₹4.5 Lakh</div>
+                    <div class="text-sm text-gray-500">Basic Elegant Package</div>
+                    <ul class="mt-6 space-y-2.5 text-sm">
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Full wedding planning</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Standard decoration</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Basic photography</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> 1 pre-wedding event</li>
+                    </ul>
+                    <button onclick="selectPackage('Silver')" class="mt-8 w-full py-3 text-sm font-medium border border-[#6B1E3D] text-[#6B1E3D] rounded-full hover:bg-[#6B1E3D] hover:text-white transition-colors">Choose Silver</button>
+                </div>
+                
+                <!-- Gold -->
+                <div class="package-card popular bg-white border-2 border-[#C9A227] p-7 rounded-3xl relative">
+                    <div class="absolute -top-3 right-6 bg-[#C9A227] text-xs px-4 py-1 text-white rounded-full font-medium">MOST POPULAR</div>
+                    <div class="mb-5">
+                        <span class="px-3 py-1 text-xs bg-[#C9A227] text-white font-medium rounded">GOLD</span>
+                    </div>
+                    <div class="font-bold text-3xl">₹9.9 Lakh</div>
+                    <div class="text-sm text-gray-500">Signature Standard Package</div>
+                    <ul class="mt-6 space-y-2.5 text-sm">
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Premium planning &amp; coordination</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Royal floral decoration</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Photography + Videography</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> 3 pre-wedding events</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Luxury guest transportation</li>
+                    </ul>
+                    <button onclick="selectPackage('Gold')" class="mt-8 w-full py-3 text-sm font-medium bg-[#6B1E3D] text-white rounded-full hover:bg-[#4A1429]">Choose Gold</button>
+                </div>
+                
+                <!-- Platinum -->
+                <div class="package-card bg-white border border-[#EDE4D7] p-7 rounded-3xl">
+                    <div class="mb-5">
+                        <span class="px-3 py-1 text-xs bg-[#6B1E3D] text-white font-medium rounded">PLATINUM</span>
+                    </div>
+                    <div class="font-bold text-3xl">₹18.5 Lakh</div>
+                    <div class="text-sm text-gray-500">Luxury Experience</div>
+                    <ul class="mt-6 space-y-2.5 text-sm">
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Dedicated 4-member team</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Bespoke luxury décor</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Cinematic film + drone</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> All events + entertainment</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Private luxury transport</li>
+                        <li class="flex"><i class="fas fa-check text-[#C9A227] mt-1 mr-2"></i> Bridal styling &amp; makeup</li>
+                    </ul>
+                    <button onclick="selectPackage('Platinum')" class="mt-8 w-full py-3 text-sm font-medium border border-[#6B1E3D] text-[#6B1E3D] rounded-full hover:bg-[#6B1E3D] hover:text-white transition-colors">Choose Platinum</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="max-w-screen-2xl mx-auto px-8 py-16 bg-[#6B1E3D]">
+        <div class="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-12 text-white">
+            <div>
+                <span class="text-[#C9A227]">LET'S BEGIN</span>
+                <h2 class="text-5xl heading-font font-bold leading-none mt-2">Ready to create<br>your perfect day?</h2>
+                
+                <div class="mt-10 space-y-5">
+                    <div class="flex items-start gap-x-4">
+                        <i class="fas fa-map-marker-alt mt-1 text-[#C9A227]"></i>
+                        <div>
+                            <div class="font-medium">Panch Batti, C Scheme</div>
+                            <div class="text-sm text-white/70">Ashok Nagar, Jaipur, Rajasthan 302001</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-x-4">
+                        <i class="fas fa-phone mt-1 text-[#C9A227]"></i>
+                        <div>
+                            <div><a href="tel:07568921464" class="hover:underline">075689 21464</a></div>
+                            <div class="text-xs text-white/70">(Call &amp; WhatsApp)</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-x-4">
+                        <i class="fas fa-clock mt-1 text-[#C9A227]"></i>
+                        <div>Available 24 Hours • 7 Days a Week</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="bg-white rounded-3xl p-8 text-[#3F2A1E]">
+                <form id="contact-form" onsubmit="submitForm(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-medium">Full Name</label>
+                            <input type="text" class="mt-1 w-full border border-[#EDE4D7] px-4 py-3 rounded-2xl text-sm" required>
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium">Phone Number</label>
+                            <input type="tel" class="mt-1 w-full border border-[#EDE4D7] px-4 py-3 rounded-2xl text-sm" required>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="text-xs font-medium">Email Address</label>
+                        <input type="email" class="mt-1 w-full border border-[#EDE4D7] px-4 py-3 rounded-2xl text-sm" required>
+                    </div>
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-medium">Wedding Date</label>
+                            <input type="date" class="mt-1 w-full border border-[#EDE4D7] px-4 py-3 rounded-2xl text-sm" required>
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium">Type of Event</label>
+                            <select class="mt-1 w-full border border-[#EDE4D7] px-4 py-3 rounded-2xl text-sm">
+                                <option>Full Wedding</option>
+                                <option>Destination Wedding</option>
+                                <option>Pre-Wedding Events</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="text-xs font-medium">Message / Requirements</label>
+                        <textarea class="mt-1 w-full border border-[#EDE4D7] px-4 py-3 rounded-2xl text-sm h-24" placeholder="Tell us about your vision..."></textarea>
+                    </div>
+                    <button type="submit" class="mt-5 w-full py-4 bg-[#6B1E3D] text-white rounded-2xl text-sm font-semibold tracking-wider">SEND ENQUIRY</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#3F2A1E] text-white/70 text-xs py-6 px-8">
+        <div class="max-w-screen-2xl mx-auto text-center">
+            © 2025 Jaipur Wedding Planners n Decorators. Crafted with love in the Pink City.
+        </div>
+    </footer>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind Script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent-gold', '#C9A227');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'heading': ['Playfair Display', 'Georgia', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+        
+        // Mobile Menu
+        function initMobileMenu() {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            
+            mobileBtn.addEventListener('click', () => {
+                const mobileNav = document.createElement('div');
+                mobileNav.className = `fixed inset-0 bg-black/80 z-[100] md:hidden`;
+                mobileNav.innerHTML = `
+                    <div class="bg-white w-4/5 max-w-[280px] h-full p-8">
+                        <div class="flex justify-between items-center mb-8">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-9 h-9 bg-[#6B1E3D] flex items-center justify-center rounded-full">
+                                    <span class="text-white text-2xl font-bold">J</span>
+                                </div>
+                                <span class="font-bold text-2xl">JWPD</span>
+                            </div>
+                            <button class="text-2xl text-gray-400">×</button>
+                        </div>
+                        
+                        <div class="flex flex-col gap-y-4 text-lg font-medium">
+                            <a href="#home" class="py-1">Home</a>
+                            <a href="#about" class="py-1">About</a>
+                            <a href="#services" class="py-1">Services</a>
+                            <a href="#gallery" class="py-1">Gallery</a>
+                            <a href="#packages" class="py-1">Packages</a>
+                            <a href="#testimonials" class="py-1">Stories</a>
+                            <a href="#contact" class="py-1">Contact</a>
+                        </div>
+                        
+                        <div class="mt-8 pt-8 border-t">
+                            <a href="https://wa.me/917568921464" class="flex items-center justify-center gap-x-2 bg-[#6B1E3D] text-white py-3 rounded-full text-sm">
+                                <i class="fab fa-whatsapp"></i> 
+                                <span>Chat on WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(mobileNav);
+                
+                mobileNav.addEventListener('click', function handler(e) {
+                    if (e.target === mobileNav || e.target.tagName === 'BUTTON') {
+                        mobileNav.remove();
+                        mobileNav.removeEventListener('click', handler);
+                    }
+                });
+            });
+        }
+        
+        // Gallery Filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('#gallery-grid .gallery-item');
+            const buttons = document.querySelectorAll('.gallery-filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active', 'bg-[#6B1E3D]', 'text-white'));
+            buttons.forEach(btn => btn.classList.add('border', 'border-[#6B1E3D]'));
+            
+            // Find the clicked button
+            event.currentTarget?.classList.add('active', 'bg-[#6B1E3D]', 'text-white');
+            
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        // Package Selection
+        function selectPackage(packageName) {
+            const contactSection = document.getElementById('contact');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            
+            setTimeout(() => {
+                const messageField = document.querySelector('#contact-form textarea');
+                if (messageField) {
+                    messageField.value = `I'm interested in the ${packageName} package.`;
+                    messageField.focus();
+                }
+            }, 900);
+        }
+        
+        // Form Submission
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = `<span class="flex items-center justify-center gap-x-2"><i class="fas fa-check"></i> Thank you! We'll contact you soon.</span>`;
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert("Thank you! Our wedding specialist will reach out within 2 hours.");
+                e.target.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2300);
+        }
+        
+        // Smooth Scrolling
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+        
+        // Initialize everything
+        function initializeWebsite() {
+            initializeTailwind();
+            initMobileMenu();
+            initSmoothScroll();
+            
+            // Add active class to first gallery filter
+            const firstFilter = document.querySelector('.gallery-filter-btn');
+            if (firstFilter) firstFilter.classList.add('bg-[#6B1E3D]', 'text-white');
+            
+            // Random subtle animation on hero
+            console.log('%c[JWPD] Professional wedding website initialized successfully.', 'color:#C9A227');
+        }
+        
+        window.onload = initializeWebsite;
+    </script>
+</body>
+</html>
+```
